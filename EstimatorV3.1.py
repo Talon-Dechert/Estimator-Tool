@@ -104,6 +104,40 @@ def errChk(selected):
         return None
 
 
+# Cleans up time values to present them in Hours, Minutes, and Seconds together
+def cleanTime(seconds):
+    appMins = 0.0
+    appHours = 0.0
+    
+    appMins = seconds/60
+    appHours = appMins/60
+
+    presentableSeconds = math.trunc(seconds)
+    presentableMins = math.trunc(appMins)
+    presentableHours = math.trunc(appHours)
+
+    while presentableSeconds > 59:
+        presentableSeconds -= 60
+    while presentableMins > 59:
+        presentableMins -= 60
+        
+    return [presentableHours, presentableMins, presentableSeconds]
+
+
+# Displays time only in hours for sales input data
+def fractHours(seconds):
+    appMins = 0.0
+    appHours = 0.0
+
+    appMins = seconds/60
+    appHours = appMins/60
+
+    appHoursTrunc = math.trunc(appHours * 100)/100
+    return(appHoursTrunc)
+
+
+
+# Parses the lis file and returns values for CNC, Saw, and Bend
 def lisParser(selected):
 
     return [totalSumCNC, totalSumSaw, totalSumBend]
@@ -111,9 +145,7 @@ def lisParser(selected):
 def cncMachineTime(selected):
     totalSumCNC = 0.0
     meters = 0.0
-    appSeconds = 0.0
-    appMins = 0.0
-    appHours = 0.0
+    cncSeconds = 0.0
     inCNCZone = False
     endZone = 'FIN_PHASE'
     cncOp = 'CW_OP_DRILL'
@@ -156,54 +188,24 @@ def cncMachineTime(selected):
     # This is the value to change if average tool speed ever changes. This value is in seconds.
     toolSpeedPerMeter = 25
     
+    #Determines approximate time of tool travel per meter in seconds
+    cncSeconds = meters * toolSpeedPerMeter
+    
+    cncTime = fractHours(cncSeconds)
 
-    #Determines approximate time of tool travel per meter in seconds, minutes, and hours
-    appSeconds = meters * toolSpeedPerMeter
-    appMins = appSeconds/60
-    appHours = appMins/60
-    appHoursTrunc = math.trunc(appHours * 100)/100
-        
-    #Cleans up time values to present them in Hours, Minutes, and Seconds together
-    presentableSeconds = math.trunc(appSeconds)
-    presentableMins = math.trunc(appMins)
-    presentableHours = math.trunc(appHours)
-    while presentableSeconds > 60:
-        presentableSeconds -= 60
-    while presentableMins > 60:
-        presentableMins -= 60
-        
-        
-    print(f"---CNC Parsing Complete---")
+    message = f"Total toolpath travel distance: {totalSumRounded}mm or {meters}m \n\nApproximate time on CNC Machines: {cncTime} Hours per unit. \n\nBased on expected tool travel time of {toolSpeedPerMeter} seconds per meter. \n"
 
-    message = f"Total toolpath travel distance: {totalSumRounded}mm or {meters}m \n\nApproximate time on CNC Machines: {appHoursTrunc} Hours per unit. \n\nBased on expected tool travel time of {toolSpeedPerMeter} seconds per meter. \n"
-    #message = f"Total toolpath travel distance: {totalSumRounded}mm or {meters}m \n\nApproximate time on CNC Machines: \n{presentableHours} Hours, {presentableMins} Minutes, {presentableSeconds} Seconds per unit \n\nBased on expected tool travel time of {toolSpeedPerMeter} seconds per meter. \n"
+    #cncTimeList = cleanTime(cncSeconds)
+    #message = f"Total toolpath travel distance: {totalSumRounded}mm or {meters}m \n\nApproximate time on CNC Machines: \n{cncTimeList[0]} Hours, {cncTimeList[1]} Minutes, {cncTimeList[2]} Seconds per unit \n\nBased on expected tool travel time of {toolSpeedPerMeter} seconds per meter. \n"
         
     return message
-
-
-def cleanTime(seconds):
-    appMins = seconds/60
-    appHours = appMins/60
-
-    presentableSeconds = math.trunc(seconds)
-    presentableMins = math.trunc(appMins)
-    presentableHours = math.trunc(appHours)
-
-    while presentableSeconds > 59:
-        presentableSeconds -= 60
-    while presentableMins > 59:
-        presentableMins -= 60
-        
-    return [presentableHours, presentableMins, presentableSeconds]
 
 
 
 def sawTime(selected):
     totalSum = 0.0
     meters = 0.0
-    appSeconds = 0.0
-    appMins = 0.0
-    appHours = 0.0
+    sawSeconds = 0.0
     inSawZone = False
     endZone = 'FIN_PHASE'
     warning = f'Not enough information programmed for Saw quote estimation. \nMake sure the Saw processes are given a number in SolidworksCAM in the "Text" field. \nRefer to engineering to fix.\n'
@@ -242,7 +244,7 @@ def sawTime(selected):
 
                 # Check if the value in the string is a number
                 if not justNumber[0].isdigit():
-                    print("Returning saw warning")
+                    print(f'Cannot find saw value in following row \nPart {partName} \n"{row}"')
                     return warning
                 else:
                     toSum = float(justNumber[0])
@@ -250,7 +252,7 @@ def sawTime(selected):
                     totalSum += toSum
                     print(f"Saw sum: {totalSum}")
                     if totalSum < 1:
-                        print(f"No Saw info found for part {partName}")
+                        print(f"Missing Saw info for part {partName}")
                         continue
                         
 
@@ -262,23 +264,14 @@ def sawTime(selected):
     sawCycle = 10
 
     # This is the amount of seconds for one unit
-    appSeconds = totalSum * sawCycle
-    appMins = appSeconds/60
-    appHours = appMins/60
-    appHoursTrunc = math.trunc(appHours * 100)/100
+    sawSeconds = totalSum * sawCycle
+ 
+    sawTime = fractHours(sawSeconds)
 
-    #Cleans up time values to present them in Hours, Minutes, and Seconds together
-    presentableSeconds = math.trunc(appSeconds)
-    presentableMins = math.trunc(appMins)
-    presentableHours = math.trunc(appHours)
-    while presentableSeconds > 60:
-        presentableSeconds -= 60
-    while presentableMins > 60:
-        presentableMins -= 60
+    message = f"Total number of Saw passes: {totalSum} \n\nExpected time per pass {sawCycle} seconds. \n\nTotal Saw time: \n{sawTime} Hours per unit.\n"
 
-
-    message = f"Total number of Saw passes: {totalSum} \n\nExpected time per pass {sawCycle} seconds. \n\nTotal Saw time: \n{appHoursTrunc} Hours per unit.\n"
-    #message = f"Total number of Saw passes: {totalSum} \n\nExpected time per pass {sawCycle} seconds. \n\nTotal Saw time: \n{presentableHours} Hours, {presentableMins} Minutes, {presentableSeconds} Seconds per unit.\n"
+    #sawTimeList = cleanTime(sawSeconds)
+    #message = f"Total number of Saw passes: {totalSum} \n\nExpected time per pass {sawCycle} seconds. \n\nTotal Saw time: \n{sawTimeList[0]} Hours, {sawTimeList[1]} Minutes, {sawTimeList[2]} Seconds per unit.\n"
 
 
     
@@ -290,9 +283,7 @@ def sawTime(selected):
 def bendTime(selected):
     totalSum = 0.0
     meters = 0.0
-    appSeconds = 0.0
-    appMins = 0.0
-    appHours = 0.0
+    bendSeconds = 0.0
     inZone = False
     endZone = 'FIN_PHASE'
     warning = 'Not enough information programmed for Bend quote estimation. \nMake sure the Bend processes are given a number in SolidworksCAM in the "Text" field. \nRefer to engineering to fix.\n'
@@ -338,34 +329,25 @@ def bendTime(selected):
                     totalSum += toSum
                     print(f"Bend sum: {totalSum}")
                     if totalSum < 1:
-                        print(f"No bend info found for part {partName}")
+                        print(f"Missing bend info for part {partName}")
                         continue
 
     if totalSum < 1:
         print("Returning bend warning")
         return warning
 
-    # This is the value set for the amount of time per bend cycle
+    # This is the value set for the amount of time per bend cycle. It is in seconds.
     bendCycle = 40
 
     # This is the amount of seconds for one unit
-    appSeconds = totalSum * bendCycle
-    appMins = appSeconds/60
-    appHours = appMins/60
-    appHoursTrunc = math.trunc(appHours * 100)/100
+    bendSeconds = totalSum * bendCycle
 
-    #Cleans up time values to present them in Hours, Minutes, and Seconds together
-    presentableSeconds = math.trunc(appSeconds)
-    presentableMins = math.trunc(appMins)
-    presentableHours = math.trunc(appHours)
-    while presentableSeconds > 60:
-        presentableSeconds -= 60
-    while presentableMins > 60:
-        presentableMins -= 60
+    bendTime = fractHours(bendSeconds)
 
+    message = f"Total number of Bending Cycles: {totalSum} \n\nExpected time per cycle {bendCycle} seconds. \n\nTotal Bend time: \n{bendTime} Hours per unit.\n"
 
-    message = f"Total number of Bending Cycles: {totalSum} \n\nExpected time per cycle {bendCycle} seconds. \n\nTotal Bend time: \n{appHoursTrunc} Hours per unit.\n"
-    #message = f"Total number of Bending Cycles: {totalSum} \n\nExpected time per cycle {bendCycle} seconds. \n\nTotal Bend time: \n{presentableHours} Hours, {presentableMins} Minutes, {presentableSeconds} Seconds per unit.\n"
+    #bendTimeList = cleanTime(bendSeconds)
+    #message = f"Total number of Bending Cycles: {totalSum} \n\nExpected time per cycle {bendCycle} seconds. \n\nTotal Bend time: \n{bendTimeList[0]} Hours, {bendTimeList[1]} Minutes, {bendTimeList[2]} Seconds per unit.\n"
 
 
     
