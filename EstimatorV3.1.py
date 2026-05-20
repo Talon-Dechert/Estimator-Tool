@@ -46,6 +46,63 @@ def get_file_path_gui():
 
 
 
+# Retrieve info on when the file was last updated
+def upToDate(selected):
+    #Get raw last modified date time
+    creation = os.path.getmtime(selected)
+
+    #Convert to readable datetime object
+    creationObj = datetime.fromtimestamp(creation)
+
+    #Format for readability
+    formattedCreation = creationObj.strftime("%Y-%m-%d %H:%M:%S")
+    creationList = formattedCreation.split(' ')
+    relevantCreation = creationList[0]
+    #print(f"Lis file was updated on {relevantCreation} \nPlease make sure this is up to date for your quote.")
+    
+    return relevantCreation
+
+
+# Write txt file with information generated in this utility
+def fileWrite(selected):
+    #single out the name of the lis file for new txt file
+    pathList = selected.split('/')
+    fileNameSplit = pathList[-1].split('.')
+    fileNameDT = fileNameSplit[0]
+    fileNameJobNumBig = pathList[-4].split(' ')
+    fileNameJobNum = fileNameJobNumBig[0]
+    fileNameFull = f"{fileNameJobNum} {fileNameDT}.txt"
+
+    #write all info to a new file
+    with open(fileNameFull, "w") as file:
+        file.write(f"User selected: {selected} \n")
+        file.write(collectInfo(selected))
+    return fileNameFull
+
+
+
+# Organize all the info to be presented in txt file
+def collectInfo(selected):
+    cnc = cncMachineTime(selected)
+    saw = sawTime(selected)
+    bend = bendTime(selected)
+    createdOn = upToDate(selected)
+
+    infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend}"
+    return infoCombined
+
+
+
+# Error check for unintended path issues    
+def errChk(selected):
+    # Double check the filepath works
+    path = Path(selected)
+    if not path.is_file():
+        error = f"Error: The file '{file_path}' does not exist."
+        return error
+    else:
+        return None
+
 
 
 def cncMachineTime(selected):
@@ -117,41 +174,6 @@ def cncMachineTime(selected):
     #message = f"Total toolpath travel distance: {totalSumRounded}mm or {meters}m \n\nApproximate time on CNC Machines: \n{presentableHours} Hours, {presentableMins} Minutes, {presentableSeconds} Seconds per unit \n\nBased on expected tool travel time of {toolSpeedPerMeter} seconds per meter. \n"
         
     return message
-
-
-# Retrieve info on when the file was last updated
-def upToDate(selected):
-    #Get raw last modified date time
-    creation = os.path.getmtime(selected)
-
-    #Convert to readable datetime object
-    creationObj = datetime.fromtimestamp(creation)
-
-    #Format for readability
-    formattedCreation = creationObj.strftime("%Y-%m-%d %H:%M:%S")
-    creationList = formattedCreation.split(' ')
-    relevantCreation = creationList[0]
-    #print(f"Lis file was updated on {relevantCreation} \nPlease make sure this is up to date for your quote.")
-    
-    return relevantCreation
-
-
-# Write txt file with information generated in this utility
-def fileWrite(selected):
-    #single out the name of the lis file for new txt file
-    pathList = selected.split('/')
-    fileNameSplit = pathList[-1].split('.')
-    fileNameDT = fileNameSplit[0]
-    fileNameJobNumBig = pathList[-4].split(' ')
-    fileNameJobNum = fileNameJobNumBig[0]
-    fileNameFull = f"{fileNameJobNum} {fileNameDT}.txt"
-
-    #write all info to a new file
-    with open(fileNameFull, "w") as file:
-        file.write(f"User selected: {selected} \n")
-        file.write(collectInfo(selected))
-    return fileNameFull
-
 
 
 
@@ -328,28 +350,6 @@ def bendTime(selected):
     
     return message
 
-
-# Organize all the info to be presented in txt file
-def collectInfo(selected):
-    cnc = cncMachineTime(selected)
-    saw = sawTime(selected)
-    bend = bendTime(selected)
-    createdOn = upToDate(selected)
-
-    infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend}"
-    return infoCombined
-
-
-
-# Error check for unintended path issues    
-def errChk(selected):
-    # Double check the filepath works
-    path = Path(selected)
-    if not path.is_file():
-        error = f"Error: The file '{file_path}' does not exist."
-        return error
-    else:
-        return None
 
 # Variable that calls the file path selector window
 chosen_file = get_file_path_gui()
