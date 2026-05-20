@@ -110,8 +110,8 @@ def cncMachineTime(selected):
 
 
 def upToDate(selected):
-    #Get raw creation time
-    creation = os.path.getctime(selected)
+    #Get raw last modified date time
+    creation = os.path.getmtime(selected)
 
     #Convert to readable datetime object
     creationObj = datetime.fromtimestamp(creation)

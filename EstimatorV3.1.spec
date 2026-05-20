@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['EstimatorV3.py'],
+    ['EstimatorV3.1.py'],
     pathex=[],
     binaries=[],
     datas=[],
@@ -21,7 +21,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='EstimatorV3',
+    name='EstimatorV3.1',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -40,5 +40,5 @@ coll = COLLECT(
     strip=False,
     upx=True,
     upx_exclude=[],
-    name='EstimatorV3',
+    name='EstimatorV3.1',
 )
