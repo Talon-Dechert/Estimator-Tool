@@ -1,0 +1,25 @@
+User selected: //Tlp-fs1/data/Job Data/7800/7889 GVI-1 Pi 5/Draw/DT26040004/DT26040004.lis 
+******** The lis file was updated on 2026-04-23 ******** 
+******** Please make sure this is up to date for your quote. ******** 
+
+CNC: 
+
+Total toolpath travel distance: 7321mm or 7.321m 
+
+Approximate time on CNC Machines: 0.05 Hours per unit. 
+
+Based on expected tool travel time of 25 seconds per meter. 
+ 
+
+Saw: 
+
+Not enough information programmed for Saw quote estimation. 
+Make sure the Saw processes are given a number in SolidworksCAM in the "Text" field. 
+Refer to engineering to fix part.
+ 
+
+Bend: 
+
+Not enough information programmed for Bend quote estimation. 
+Make sure the Bend processes are given a number in SolidworksCAM in the "Text" field. 
+Refer to engineering to fix.
