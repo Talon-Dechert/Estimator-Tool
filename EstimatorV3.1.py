@@ -17,13 +17,13 @@ from datetime import datetime
 
 
 
-
+# Message box for alerts
 def Mbox (title, text, style):
     return windll.user32.MessageBoxW(0, text, title, 0x1000)
 
 
 
-
+# File selection window
 def get_file_path_gui():
     # Set up a temp root window and immediately hide it
     root = Tk()
@@ -119,7 +119,7 @@ def cncMachineTime(selected):
     return message
 
 
-
+# Retrieve info on when the file was last updated
 def upToDate(selected):
     #Get raw last modified date time
     creation = os.path.getmtime(selected)
@@ -136,7 +136,7 @@ def upToDate(selected):
     return relevantCreation
 
 
-
+# Write txt file with information generated in this utility
 def fileWrite(selected):
     #single out the name of the lis file for new txt file
     pathList = selected.split('/')
@@ -329,6 +329,7 @@ def bendTime(selected):
     return message
 
 
+# Organize all the info to be presented in txt file
 def collectInfo(selected):
     cnc = cncMachineTime(selected)
     saw = sawTime(selected)
@@ -338,7 +339,9 @@ def collectInfo(selected):
     infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend}"
     return infoCombined
 
-    
+
+
+# Error check for unintended path issues    
 def errChk(selected):
     # Double check the filepath works
     path = Path(selected)
@@ -348,14 +351,16 @@ def errChk(selected):
     else:
         return None
 
-
+# Variable that calls the file path selector window
 chosen_file = get_file_path_gui()
 
+
+# After filepath is selected, this runs the rest of the program
 if chosen_file:
     if errChk(chosen_file) is None:
-        #print(f"User selected: {chosen_file}")
+        # Set an alert to point out the age of the chosen file
         Mbox('Creation date', f"The lis file was updated on {upToDate(chosen_file)} \nPlease make sure no mods have been made since.", 0)
-        #Mbox('CNC:', cncMachineTime(chosen_file), 0)
+        # Alert to inform the user of the new txt file
         Mbox('New File', f"Quote estimate information has been written to a new file named: \n{fileWrite(chosen_file)}", 0)
     else:
         MBox('Error', error, 0)
