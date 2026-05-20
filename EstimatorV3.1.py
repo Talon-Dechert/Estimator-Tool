@@ -104,17 +104,21 @@ def errChk(selected):
         return None
 
 
+def lisParser(selected):
+
+    return [totalSumCNC, totalSumSaw, totalSumBend]
 
 def cncMachineTime(selected):
-    totalSum = 0.0
+    totalSumCNC = 0.0
     meters = 0.0
     appSeconds = 0.0
     appMins = 0.0
     appHours = 0.0
-    inZone = False
+    inCNCZone = False
     endZone = 'FIN_PHASE'
     cncOp = 'CW_OP_DRILL'
-    length = 'Longueur des trajets'
+    toolPathLength = 'Longueur des trajets'
+    identifyName = 'Nom piece'
 
 
     with open(selected, 'r') as cf:
@@ -122,7 +126,6 @@ def cncMachineTime(selected):
         for row in lines:
             
             # Determine current part name
-            identifyName = 'Nom piece'
             if row.find(identifyName) != -1:
                 rowSplit = row.split(':')
                 partName = rowSplit[-1]
@@ -130,29 +133,31 @@ def cncMachineTime(selected):
 
             # Determine if CNC operation
             if row.find(cncOp) != -1:
-                inZone = True
+                inCNCZone = True
                 continue
                 
             elif row.find(endZone) != -1:
-                inZone = False
+                inCNCZone = False
                 continue
 
             # Sum up tool path trajectory
-            if inZone and row.find(length) != -1:
+            if inCNCZone and row.find(toolPathLength) != -1:
                     values = row.split(':')
-                    justNumber = values[-1].split(' ')
-                    print(f"CNC toolpath: {justNumber[0]}")
-                    totalSum += float(justNumber[0])
-                    print(f"CNC Sum: {totalSum}")
+                    toolPathLengthValue = values[-1].split(' ')
+                    print(f"CNC toolpath length: {toolPathLengthValue[0]}")
+                    totalSumCNC += float(toolPathLengthValue[0])
+                    print(f"CNC Sum: {totalSumCNC}")
 
     #Rounds to whole mm
-    totalSumRounded = math.trunc(totalSum)
-        
-    #Determines meters
+    totalSumRounded = math.trunc(totalSumCNC)
+    
     meters = totalSumRounded/1000
 
-    #Determines approximate time of tool travel per meter in seconds, minutes, and hours
+    # This is the value to change if average tool speed ever changes. This value is in seconds.
     toolSpeedPerMeter = 25
+    
+
+    #Determines approximate time of tool travel per meter in seconds, minutes, and hours
     appSeconds = meters * toolSpeedPerMeter
     appMins = appSeconds/60
     appHours = appMins/60
@@ -176,6 +181,22 @@ def cncMachineTime(selected):
     return message
 
 
+def cleanTime(seconds):
+    appMins = seconds/60
+    appHours = appMins/60
+
+    presentableSeconds = math.trunc(seconds)
+    presentableMins = math.trunc(appMins)
+    presentableHours = math.trunc(appHours)
+
+    while presentableSeconds > 59:
+        presentableSeconds -= 60
+    while presentableMins > 59:
+        presentableMins -= 60
+        
+    return [presentableHours, presentableMins, presentableSeconds]
+
+
 
 def sawTime(selected):
     totalSum = 0.0
@@ -183,7 +204,7 @@ def sawTime(selected):
     appSeconds = 0.0
     appMins = 0.0
     appHours = 0.0
-    inZone = False
+    inSawZone = False
     endZone = 'FIN_PHASE'
     warning = f'Not enough information programmed for Saw quote estimation. \nMake sure the Saw processes are given a number in SolidworksCAM in the "Text" field. \nRefer to engineering to fix.\n'
     sawVCL = 'MEC_VCL'
@@ -206,15 +227,15 @@ def sawTime(selected):
             
             # Determine if in Saw operation
             if row.find(sawVCL) != -1 or row.find(sawVCG) != -1:
-                inZone = True
+                inSawZone = True
                 continue
                 
             elif row.find(endZone) != -1:
-                inZone = False
+                inSawZone = False
                 continue
 
             # Sum up number of passes
-            if inZone and row.find(passes) != -1:
+            if inSawZone and row.find(passes) != -1:
 
                 values = row.split(':')
                 justNumber = values[-1].split("\n")
@@ -237,11 +258,11 @@ def sawTime(selected):
         print("Returning saw warning")
         return warning
         
-    # This is the value set for the amount of time per saw operation
-    passTime = 10
+    # This is the value set for the amount of time per saw operation. It is in seconds.
+    sawCycle = 10
 
     # This is the amount of seconds for one unit
-    appSeconds = totalSum * passTime
+    appSeconds = totalSum * sawCycle
     appMins = appSeconds/60
     appHours = appMins/60
     appHoursTrunc = math.trunc(appHours * 100)/100
@@ -256,8 +277,8 @@ def sawTime(selected):
         presentableMins -= 60
 
 
-    message = f"Total number of Saw passes: {totalSum} \n\nExpected time per pass {passTime} seconds. \n\nTotal Saw time: \n{appHoursTrunc} Hours per unit.\n"
-    #message = f"Total number of Saw passes: {totalSum} \n\nExpected time per pass {passTime} seconds. \n\nTotal Saw time: \n{presentableHours} Hours, {presentableMins} Minutes, {presentableSeconds} Seconds per unit.\n"
+    message = f"Total number of Saw passes: {totalSum} \n\nExpected time per pass {sawCycle} seconds. \n\nTotal Saw time: \n{appHoursTrunc} Hours per unit.\n"
+    #message = f"Total number of Saw passes: {totalSum} \n\nExpected time per pass {sawCycle} seconds. \n\nTotal Saw time: \n{presentableHours} Hours, {presentableMins} Minutes, {presentableSeconds} Seconds per unit.\n"
 
 
     
@@ -296,7 +317,7 @@ def bendTime(selected):
             if row.find(bendVCL) != -1 or row.find(bendVCG) != -1:
                 inZone = True
                 continue
-                #
+                
             elif row.find(endZone) != -1:
                 inZone = False
                 continue
@@ -325,10 +346,10 @@ def bendTime(selected):
         return warning
 
     # This is the value set for the amount of time per bend cycle
-    cycleTime = 40
+    bendCycle = 40
 
     # This is the amount of seconds for one unit
-    appSeconds = totalSum * cycleTime
+    appSeconds = totalSum * bendCycle
     appMins = appSeconds/60
     appHours = appMins/60
     appHoursTrunc = math.trunc(appHours * 100)/100
@@ -343,8 +364,8 @@ def bendTime(selected):
         presentableMins -= 60
 
 
-    message = f"Total number of Bending Cycles: {totalSum} \n\nExpected time per cycle {cycleTime} seconds. \n\nTotal Bend time: \n{appHoursTrunc} Hours per unit.\n"
-    #message = f"Total number of Bending Cycles: {totalSum} \n\nExpected time per cycle {cycleTime} seconds. \n\nTotal Bend time: \n{presentableHours} Hours, {presentableMins} Minutes, {presentableSeconds} Seconds per unit.\n"
+    message = f"Total number of Bending Cycles: {totalSum} \n\nExpected time per cycle {bendCycle} seconds. \n\nTotal Bend time: \n{appHoursTrunc} Hours per unit.\n"
+    #message = f"Total number of Bending Cycles: {totalSum} \n\nExpected time per cycle {bendCycle} seconds. \n\nTotal Bend time: \n{presentableHours} Hours, {presentableMins} Minutes, {presentableSeconds} Seconds per unit.\n"
 
 
     
