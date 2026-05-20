@@ -363,6 +363,6 @@ if chosen_file:
         # Alert to inform the user of the new txt file
         Mbox('New File', f"Quote estimate information has been written to a new file named: \n{fileWrite(chosen_file)}", 0)
     else:
-        MBox('Error', error, 0)
+        MBox('Error', errChk(chosen_file), 0)
 else:
     print("User cancelled the selection.")
