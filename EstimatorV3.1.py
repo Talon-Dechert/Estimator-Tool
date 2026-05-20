@@ -5,6 +5,17 @@ from pathlib import Path
 from datetime import datetime
 
 
+# Set times for bending of different materials and thicknesses
+# Eventually need to set more dynamic variables for these to be properly utilized
+# These are just being saved here for future reference
+#bendTime3mm = 30
+#bendTime4mm = 40
+#bendTime6mm = 50
+#bendTimeAcrylic = 65
+#bendTimePC = 70
+#bendTableLength = 1016
+
+
 
 
 def Mbox (title, text, style):
