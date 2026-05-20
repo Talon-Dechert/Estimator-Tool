@@ -139,18 +139,38 @@ def fractHours(seconds):
 
 # Parses the lis file and returns values for CNC, Saw, and Bend
 def lisParser(selected):
-
+    lines = 0
+    meters = 0.0
+    
+    cncSeconds = 0.0
+    totalSumCNC = 0.0
+    inCNCZone = False
+    cncOp = 'CW_OP_DRILL'
+    toolPathLength = 'Longueur des trajets'
+    
+    sawSeconds = 0.0
+    totalSumSaw = 0.0
+    inSawZone = False
+    
+    bendSeconds = 0.0
+    totalSumBend = 0.0
+    inBendZone = False
+    
+    endZone = 'FIN_PHASE'
+    identifyName = 'Nom piece'
+    
+    
     return [totalSumCNC, totalSumSaw, totalSumBend]
 
 def cncMachineTime(selected):
-    totalSumCNC = 0.0
-    meters = 0.0
-    cncSeconds = 0.0
-    inCNCZone = False
-    endZone = 'FIN_PHASE'
-    cncOp = 'CW_OP_DRILL'
-    toolPathLength = 'Longueur des trajets'
-    identifyName = 'Nom piece'
+    #totalSumCNC = 0.0
+    #meters = 0.0
+    #cncSeconds = 0.0
+    #inCNCZone = False
+    #endZone = 'FIN_PHASE'
+    #cncOp = 'CW_OP_DRILL'
+    #toolPathLength = 'Longueur des trajets'
+    #identifyName = 'Nom piece'
 
 
     with open(selected, 'r') as cf:
@@ -203,12 +223,12 @@ def cncMachineTime(selected):
 
 
 def sawTime(selected):
-    totalSum = 0.0
-    meters = 0.0
-    sawSeconds = 0.0
-    inSawZone = False
-    endZone = 'FIN_PHASE'
-    warning = f'Not enough information programmed for Saw quote estimation. \nMake sure the Saw processes are given a number in SolidworksCAM in the "Text" field. \nRefer to engineering to fix.\n'
+    #totalSumSaw = 0.0
+    #meters = 0.0
+    #sawSeconds = 0.0
+    #inSawZone = False
+    #endZone = 'FIN_PHASE'
+    warningSaw = f'Not enough information programmed for Saw quote estimation. \nMake sure the Saw processes are given a number in SolidworksCAM in the "Text" field. \nRefer to engineering to fix.\n'
     sawVCL = 'MEC_VCL'
     sawVCG = 'MEC_VCG'
     length = 'Longueur des trajets'
@@ -245,20 +265,20 @@ def sawTime(selected):
                 # Check if the value in the string is a number
                 if not justNumber[0].isdigit():
                     print(f'Cannot find saw value in following row \nPart {partName} \n"{row}"')
-                    return warning
+                    return warningSaw
                 else:
                     toSum = float(justNumber[0])
                     print(f"Saw: {toSum}")
-                    totalSum += toSum
+                    totalSumSaw += toSum
                     print(f"Saw sum: {totalSum}")
-                    if totalSum < 1:
+                    if totalSumSaw < 1:
                         print(f"Missing Saw info for part {partName}")
                         continue
                         
 
-    if totalSum < 1:
+    if totalSumSaw < 1:
         print("Returning saw warning")
-        return warning
+        return warningSaw
         
     # This is the value set for the amount of time per saw operation. It is in seconds.
     sawCycle = 10
