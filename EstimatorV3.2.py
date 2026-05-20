@@ -83,9 +83,10 @@ def fileWrite(selected):
 
 # Organize all the info to be presented in txt file
 def collectInfo(selected):
-    cnc = cncMachineTime(selected)
-    saw = sawTime(selected)
-    bend = bendTime(selected)
+    valuesList = lisParser(selected)
+    cnc = valuesList[0]
+    saw = valuesList[1]
+    bend = valuesList[2]
     createdOn = upToDate(selected)
 
     infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend}"
@@ -139,30 +140,84 @@ def fractHours(seconds):
 
 # Parses the lis file and returns values for CNC, Saw, and Bend
 def lisParser(selected):
-    lines = 0
+    linecount = 0
+    partNum = 0
     meters = 0.0
     
     cncSeconds = 0.0
+    partSumCNC = 0.0
     totalSumCNC = 0.0
     inCNCZone = False
     cncOp = 'CW_OP_DRILL'
     toolPathLength = 'Longueur des trajets'
     
     sawSeconds = 0.0
+    partSumSaw = 0.0
     totalSumSaw = 0.0
     inSawZone = False
     
     bendSeconds = 0.0
+    partSumBend = 0.0
     totalSumBend = 0.0
     inBendZone = False
     
     endZone = 'FIN_PHASE'
     identifyName = 'Nom piece'
-    
-    
-    return [totalSumCNC, totalSumSaw, totalSumBend]
+    identifyEndPart = 'FIN_PIECE
+    endPart = False
+    partList = []
+    class PartInfo:
+        def __init__(self, name, cncTravel, sawCycles, bendCycles)
 
-def cncMachineTime(selected):
+
+    with open(selected, 'r') as cf:
+        lines = cf.readlines()
+        for row in lines:
+            linecount += 1
+            if endPart:
+                partNum +=1
+                newPart = PartInfo(partName, partSumCNC, partSumSaw, partSumBend)
+                partList.append(newPart)
+                endPart = False
+                partSumCNC = 0.0
+                partSumSaw = 0.0
+                partSumBend = 0.0
+                continue
+
+            # Determine if part ended
+            if row.find(identifyEndPart) != -1:
+                endPart = True
+                continue
+
+            # Determine current part name
+            if row.find(identifyName) != -1:
+                rowSplit = row.split(':')
+                partName = rowSplit[-1]
+                continue
+
+            # Determine if CNC operation
+            if row.find(cncOp) != -1:
+                rowSplit = row.split(':')
+                inCNCZone = True
+                continue
+
+            elif row.find(endZone) != -1:
+                inCNCZone = False
+                continue
+
+            # Sum up tool path trajectory
+            if inCNCZone and row.find(toolPathLength) != -1:
+                values = row.split(':')
+                toolPathLengthValue = values[-1].split(' ')
+                print(f"CNC toolpath length: {toolPathLengthValue[0]}")
+                partSumCNC += float(toolPathLengthValue[0])
+                totalSumCNC += partSumCNC
+                print(f"CNC Sum: {totalSumCNC}")
+    
+    
+    return [cncMachineTime(totalSumCNC), sawTime(totalSumSaw), bendTime(totalSumBend), partList]
+
+def cncMachineTime(totalSumCNC):
     #totalSumCNC = 0.0
     #meters = 0.0
     #cncSeconds = 0.0
@@ -194,11 +249,11 @@ def cncMachineTime(selected):
 
             # Sum up tool path trajectory
             if inCNCZone and row.find(toolPathLength) != -1:
-                    values = row.split(':')
-                    toolPathLengthValue = values[-1].split(' ')
-                    print(f"CNC toolpath length: {toolPathLengthValue[0]}")
-                    totalSumCNC += float(toolPathLengthValue[0])
-                    print(f"CNC Sum: {totalSumCNC}")
+                values = row.split(':')
+                toolPathLengthValue = values[-1].split(' ')
+                print(f"CNC toolpath length: {toolPathLengthValue[0]}")
+                totalSumCNC += float(toolPathLengthValue[0])
+                print(f"CNC Sum: {totalSumCNC}")
 
     #Rounds to whole mm
     totalSumRounded = math.trunc(totalSumCNC)
@@ -222,7 +277,7 @@ def cncMachineTime(selected):
 
 
 
-def sawTime(selected):
+def sawTime(totalSumSaw):
     #totalSumSaw = 0.0
     #meters = 0.0
     #sawSeconds = 0.0
@@ -270,7 +325,7 @@ def sawTime(selected):
                     toSum = float(justNumber[0])
                     print(f"Saw: {toSum}")
                     totalSumSaw += toSum
-                    print(f"Saw sum: {totalSum}")
+                    print(f"Saw sum: {totalSumSaw}")
                     if totalSumSaw < 1:
                         print(f"Missing Saw info for part {partName}")
                         continue
@@ -288,7 +343,7 @@ def sawTime(selected):
  
     sawTime = fractHours(sawSeconds)
 
-    message = f"Total number of Saw passes: {totalSum} \n\nExpected time per pass {sawCycle} seconds. \n\nTotal Saw time: \n{sawTime} Hours per unit.\n"
+    message = f"Total number of Saw passes: {totalSumSaw} \n\nExpected time per pass {sawCycle} seconds. \n\nTotal Saw time: \n{sawTime} Hours per unit.\n"
 
     #sawTimeList = cleanTime(sawSeconds)
     #message = f"Total number of Saw passes: {totalSum} \n\nExpected time per pass {sawCycle} seconds. \n\nTotal Saw time: \n{sawTimeList[0]} Hours, {sawTimeList[1]} Minutes, {sawTimeList[2]} Seconds per unit.\n"
@@ -300,12 +355,12 @@ def sawTime(selected):
 
 
 
-def bendTime(selected):
-    totalSum = 0.0
-    meters = 0.0
-    bendSeconds = 0.0
-    inZone = False
-    endZone = 'FIN_PHASE'
+def bendTime(totalSumBend):
+    #totalSumBend = 0.0
+    #meters = 0.0
+    #bendSeconds = 0.0
+    #inZone = False
+    #endZone = 'FIN_PHASE'
     warning = 'Not enough information programmed for Bend quote estimation. \nMake sure the Bend processes are given a number in SolidworksCAM in the "Text" field. \nRefer to engineering to fix.\n'
     bendVCL = 'PLI_VCL'
     bendVCG = 'PLI_VCG'
@@ -346,13 +401,13 @@ def bendTime(selected):
                 else:
                     toSum = float(justNumber[0])
                     print(f"Bends: {toSum}")
-                    totalSum += toSum
-                    print(f"Bend sum: {totalSum}")
-                    if totalSum < 1:
+                    totalSumBend += toSum
+                    print(f"Bend sum: {totalSumBend}")
+                    if totalSumBend < 1:
                         print(f"Missing bend info for part {partName}")
                         continue
 
-    if totalSum < 1:
+    if totalSumBend < 1:
         print("Returning bend warning")
         return warning
 
@@ -364,7 +419,7 @@ def bendTime(selected):
 
     bendTime = fractHours(bendSeconds)
 
-    message = f"Total number of Bending Cycles: {totalSum} \n\nExpected time per cycle {bendCycle} seconds. \n\nTotal Bend time: \n{bendTime} Hours per unit.\n"
+    message = f"Total number of Bending Cycles: {totalSumBend} \n\nExpected time per cycle {bendCycle} seconds. \n\nTotal Bend time: \n{bendTime} Hours per unit.\n"
 
     #bendTimeList = cleanTime(bendSeconds)
     #message = f"Total number of Bending Cycles: {totalSum} \n\nExpected time per cycle {bendCycle} seconds. \n\nTotal Bend time: \n{bendTimeList[0]} Hours, {bendTimeList[1]} Minutes, {bendTimeList[2]} Seconds per unit.\n"
