@@ -14,7 +14,7 @@ from datetime import datetime
 #bendTimeAcrylic = 65
 #bendTimePC = 70
 #bendTableLength = 1016
-
+partitionLine = "*" * 40
 
 
 # Message box for alerts
@@ -76,7 +76,12 @@ def fileWrite(selected):
     #write all info to a new file
     with open(fileNameFull, "w") as file:
         file.write(f"User selected: {selected} \n")
-        file.write(collectInfo(selected))
+        assemblyInfo, partInfoList = collectInfo(selected)
+        file.write(assemblyInfo)
+
+        for p in partInfoList:
+            file.write(f"{p.name} \n CNC travel: {p.cncTravel} \n Saw cycles: {p.sawCycles} \n Bend cycles: {p.bendCycles} \n\n{partitionLine}\n\n")
+        
     return fileNameFull
 
 
@@ -88,22 +93,22 @@ def collectInfo(selected):
     saw = valuesList[1]
     bend = valuesList[2]
     partInfo = valuesList[3]
-    print(f"Part Info List: \n{partInfo}")
     createdOn = upToDate(selected)
-    partitionLine = "*" * 40
 
     for v in partInfo:
-        if v.cncTravel <1:
+        if v.cncTravel < 1:
             v.cncTravel = f"Missing CNC info for {v.name}"
         if v.sawCycles < 1:
+            #print(f"Saw cycle value: {v.sawCycles}")
             v.sawCycles = f"Missing saw info for {v.name}"
-            continue
+            #print(f"Saw cycle value updated to: {v.sawCycles}")
         if v.bendCycles < 1:
+            #print(f"Bend cycle value: {v.bendCycles}")
             v.bendCycles = f"Missing bend info for {v.name}"
-            continue
+            #print(f"Bend cycle value updated to: {v.bendCycles}")
 
-    infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend} \n\n{partitionLine}\n\n{partInfo}"
-    return infoCombined
+    infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend} \n\n{partitionLine}\n\n"
+    return infoCombined, partInfo
 
 
 
@@ -153,7 +158,7 @@ def fractHours(seconds):
 
 # Parses the lis file and returns values for CNC, Saw, and Bend
 def lisParser(selected):
-    linecount = 0
+    lineCount = 0
     partNum = 0
     meters = 0.0
     length = 'Longueur des trajets'
@@ -199,27 +204,31 @@ def lisParser(selected):
     with open(selected, 'r') as cf:
         lines = cf.readlines()
         for row in lines:
-            linecount += 1
+            lineCount += 1
+
+            # Determine if part ended
+            if row.find(identifyEndPart) != -1:
+                endPart = True
+                #continue
+                
             if endPart:
                 partNum +=1
                 newPart = PartInfo(partName, partSumCNC, partSumSaw, partSumBend)
                 partList.append(newPart)
-                print(f"End part: {partName} \nCNC: {partSumCNC} \nSaw: {partSumSaw} \nBend: {partSumBend}")
+                print(f"End part: {partName} \nCNC: {partSumCNC} \nSaw: {partSumSaw} \nBend: {partSumBend} \n")
                 endPart = False
                 partSumCNC = 0.0
                 partSumSaw = 0.0
                 partSumBend = 0.0
                 continue
 
-            # Determine if part ended
-            if row.find(identifyEndPart) != -1:
-                endPart = True
-                continue
 
             # Determine current part name
             if row.find(identifyName) != -1:
                 rowSplit = row.split(':')
-                partName = rowSplit[-1]
+                justName = rowSplit[-1].split('\n')
+                partName = justName[0]
+                print(f"Checking part {partName} \n")
                 continue
 
             # Determine if CNC operation
@@ -251,7 +260,7 @@ def lisParser(selected):
                 toolPathLengthValue = values[-1].split(' ')
                 print(f"Part CNC toolpath length: {toolPathLengthValue[0]}")
                 partSumCNC += float(toolPathLengthValue[0])
-                print(f"Part sum adding: {partSumCNC} \n")
+                print(f"Part sum total: {partSumCNC} \n")
                 totalSumCNC += float(toolPathLengthValue[0])
                 print(f"CNC Total Sum: {totalSumCNC} \n")
                 continue
@@ -265,7 +274,7 @@ def lisParser(selected):
 
                 # Check if the value in the string is a number
                 if not justNumber[0].isdigit():
-                    print(f'Cannot find saw value in following row \nPart {partName} \n"{row}"')
+                    print(f'Cannot find saw value in following row \nPart {partName} \n"{row}"\n Line {lineCount}\n\n')
                     continue
                 else:
                     partSumSaw = float(justNumber[0])
@@ -283,8 +292,8 @@ def lisParser(selected):
 
                 # Check if the value in the str is a number
                 if not justNumber[0].isdigit():
-                    print('Cannot find bend value in following row \nPart {partName} \n"{row}"')
-                    return warning
+                    print('Cannot find bend value in following row \nPart {partName} \n"{row}"\n Line {lineCount}\n\n')
+                    continue
                 else:
                     partSumBend = float(justNumber[0])
                     print(f"Bends: {partSumBend}")
