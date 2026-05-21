@@ -65,7 +65,7 @@ def upToDate(selected):
 
 # Write txt file with information generated in this utility
 def fileWrite(selected):
-    #single out the name of the lis file for new txt file
+    #single out the name of the lis file and job name for new txt file
     pathList = selected.split('/')
     fileNameSplit = pathList[-1].split('.')
     fileNameDT = fileNameSplit[0]
@@ -198,6 +198,7 @@ def lisParser(selected):
     identifyEndPart = 'FIN_PIECE'
     endPart = False
     partList = []
+    
     class PartInfo:
         def __init__(self, name, cncTravel, sawCycles, bendCycles):
             self.name = name
@@ -228,6 +229,12 @@ def lisParser(selected):
                 newPart = PartInfo(partName, partSumCNC, partSumSaw, partSumBend)
                 partList.append(newPart)
                 print(f"End part: {partName} \nCNC: {partSumCNC} \nSaw: {partSumSaw} \nBend: {partSumBend} \n")
+                totalSumCNC += partSumCNC
+                print(f"CNC Total Sum: {totalSumCNC} \n")
+                totalSumSaw += partSumSaw
+                print(f"Saw sum: {totalSumSaw}")
+                totalSumBend += partSumBend
+                print(f"Bend sum: {totalSumBend}")
                 endPart = False
                 partSumCNC = 0.0
                 partSumSaw = 0.0
@@ -245,13 +252,11 @@ def lisParser(selected):
 
             # Determine if CNC operation
             if row.find(cncOp) != -1:
-                #rowSplit = row.split(':')
                 inCNCZone = True
                 continue
 
             # Determine if Saw operation
             if row.find(sawVCL) != -1 or row.find(sawVCG) != -1:
-                #rowSplit = row.split(':')
                 inSawZone = True
                 continue
 
@@ -273,8 +278,6 @@ def lisParser(selected):
                 print(f"Part CNC toolpath length: {toolPathLengthValue[0]}")
                 partSumCNC += float(toolPathLengthValue[0])
                 print(f"Part sum total: {partSumCNC} \n")
-                totalSumCNC += float(toolPathLengthValue[0])
-                print(f"CNC Total Sum: {totalSumCNC} \n")
                 continue
             
 
@@ -289,12 +292,10 @@ def lisParser(selected):
                     print(f'Cannot find saw value in following row \nPart {partName} \n"{row}"\n Line {lineCount}\n\n')
                     continue
                 else:
-                    partSumSaw = float(justNumber[0])
-                    totalSumSaw += partSumSaw
-                    print(f"Saw sum: {totalSumSaw}")
+                    partSumSaw += float(justNumber[0])
                     if partSumSaw < 1:
                         print(f"Missing Saw info for part {partName}")
-                        continue
+                    continue
 
             # Sum up number of Bend cycles
             if inBendZone and row.find(bendCycle) != -1:
@@ -307,10 +308,8 @@ def lisParser(selected):
                     print('Cannot find bend value in following row \nPart {partName} \n"{row}"\n Line {lineCount}\n\n')
                     continue
                 else:
-                    partSumBend = float(justNumber[0])
+                    partSumBend += float(justNumber[0])
                     print(f"Bends: {partSumBend}")
-                    totalSumBend += partSumBend
-                    print(f"Bend sum: {totalSumBend}")
                     if partSumBend < 1:
                         print(f"Missing bend info for part {partName}")
                         continue
