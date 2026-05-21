@@ -87,9 +87,22 @@ def collectInfo(selected):
     cnc = valuesList[0]
     saw = valuesList[1]
     bend = valuesList[2]
+    partInfo = valuesList[3]
+    print(f"Part Info List: n\{partInfo}")
     createdOn = upToDate(selected)
+    partitionLine = "*" * 40
 
-    infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend}"
+    for v in partInfo:
+        if v.cncTravel <1:
+            v.cncTravel = f"Missing CNC info for {v.name}"
+        if v.sawCycles < 1:
+            v.sawCycles = f"Missing saw info for {v.name}"
+            continue
+        if v.bendCycles < 1:
+            v.bendCycles = f"Missing bend info for {v.name}"
+            continue
+
+    infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend} \n\n{partitionLine}\n\n{partInfo}"
     return infoCombined
 
 
@@ -143,23 +156,32 @@ def lisParser(selected):
     linecount = 0
     partNum = 0
     meters = 0.0
-    
+    length = 'Longueur des trajets'
+
+    # CNC variables
     cncSeconds = 0.0
     partSumCNC = 0.0
     totalSumCNC = 0.0
     inCNCZone = False
     cncOp = 'CW_OP_DRILL'
-    toolPathLength = 'Longueur des trajets'
-    
+
+    # Saw variables
     sawSeconds = 0.0
     partSumSaw = 0.0
     totalSumSaw = 0.0
     inSawZone = False
-    
+    sawVCL = 'MEC_VCL'
+    sawVCG = 'MEC_VCG'
+    sawPasses = 'Type usinage'
+
+    # Bend variables
     bendSeconds = 0.0
     partSumBend = 0.0
     totalSumBend = 0.0
     inBendZone = False
+    bendVCL = 'PLI_VCL'
+    bendVCG = 'PLI_VCG'
+    bendCycle = 'Type'
     
     endZone = 'FIN_PHASE'
     identifyName = 'Nom piece'
@@ -168,6 +190,10 @@ def lisParser(selected):
     partList = []
     class PartInfo:
         def __init__(self, name, cncTravel, sawCycles, bendCycles)
+            self.name = name
+            self.cncTravel = cncTravel
+            self.sawCycles = sawCycles
+            self.bendCycles = bendCycles
 
 
     with open(selected, 'r') as cf:
@@ -175,9 +201,12 @@ def lisParser(selected):
         for row in lines:
             linecount += 1
             if endPart:
+                print(endPart)
                 partNum +=1
                 newPart = PartInfo(partName, partSumCNC, partSumSaw, partSumBend)
                 partList.append(newPart)
+                print(newPart)
+                print(f"{partName} n\CNC: {partSumCNC} n\Saw: {partSumSaw} n\Bend: {partSumBend}"}
                 endPart = False
                 partSumCNC = 0.0
                 partSumSaw = 0.0
@@ -197,63 +226,80 @@ def lisParser(selected):
 
             # Determine if CNC operation
             if row.find(cncOp) != -1:
-                rowSplit = row.split(':')
+                #rowSplit = row.split(':')
                 inCNCZone = True
+                continue
+
+            # Determine if Saw operation
+            if row.find(sawVCL) != -1 or row.find(sawVCG) != -1:
+                #rowSplit = row.split(':')
+                inSawZone = True
+                continue
+
+            # Determine if Bend Operation
+            if row.find(bendVCL) != -1 or row.find(bendVCG) != -1:
+                inBendZone = True
                 continue
 
             elif row.find(endZone) != -1:
                 inCNCZone = False
+                inSawZone = False
+                inBendZone = False
                 continue
 
             # Sum up tool path trajectory
-            if inCNCZone and row.find(toolPathLength) != -1:
+            if inCNCZone and row.find(length) != -1:
                 values = row.split(':')
                 toolPathLengthValue = values[-1].split(' ')
                 print(f"CNC toolpath length: {toolPathLengthValue[0]}")
                 partSumCNC += float(toolPathLengthValue[0])
                 totalSumCNC += partSumCNC
-                print(f"CNC Sum: {totalSumCNC}")
+                print(f"CNC Total Sum: {totalSumCNC}")
+                continue
+            
+
+            # Sum up number of Saw passes
+            if inSawZone and row.find(sawPasses) != -1:
+
+                values = row.split(':')
+                justNumber = values[-1].split("\n")
+
+                # Check if the value in the string is a number
+                if not justNumber[0].isdigit():
+                    print(f'Cannot find saw value in following row \nPart {partName} \n"{row}"')
+                    continue
+                else:
+                    partSumSaw = float(justNumber[0])
+                    print(f"{partName} Saw: {partSumSaw}")
+                    totalSumSaw += partSumSaw
+                    print(f"Saw sum: {totalSumSaw}")
+                    if partSumSaw < 1:
+                        print(f"Missing Saw info for part {partName}")
+                        continue
+
+            # Sum up number of Bend cycles
+            if inBendZone and row.find(bendCycle) != -1:
+
+                values = row.split(':')
+                justNumber = values[-1].split("\n")
+
+                # Check if the value in the str is a number
+                if not justNumber[0].isdigit():
+                    print('Cannot find bend value in following row \nPart {partName} \n"{row}"')
+                    return warning
+                else:
+                    partSumBend = float(justNumber[0])
+                    print(f"Bends: {partSumBend}")
+                    totalSumBend += partSumBend
+                    print(f"Bend sum: {totalSumBend}")
+                    if partSumBend < 1:
+                        print(f"Missing bend info for part {partName}")
+                        continue
     
     
     return [cncMachineTime(totalSumCNC), sawTime(totalSumSaw), bendTime(totalSumBend), partList]
 
 def cncMachineTime(totalSumCNC):
-    #totalSumCNC = 0.0
-    #meters = 0.0
-    #cncSeconds = 0.0
-    #inCNCZone = False
-    #endZone = 'FIN_PHASE'
-    #cncOp = 'CW_OP_DRILL'
-    #toolPathLength = 'Longueur des trajets'
-    #identifyName = 'Nom piece'
-
-
-    with open(selected, 'r') as cf:
-        lines = cf.readlines()
-        for row in lines:
-            
-            # Determine current part name
-            if row.find(identifyName) != -1:
-                rowSplit = row.split(':')
-                partName = rowSplit[-1]
-                continue
-
-            # Determine if CNC operation
-            if row.find(cncOp) != -1:
-                inCNCZone = True
-                continue
-                
-            elif row.find(endZone) != -1:
-                inCNCZone = False
-                continue
-
-            # Sum up tool path trajectory
-            if inCNCZone and row.find(toolPathLength) != -1:
-                values = row.split(':')
-                toolPathLengthValue = values[-1].split(' ')
-                print(f"CNC toolpath length: {toolPathLengthValue[0]}")
-                totalSumCNC += float(toolPathLengthValue[0])
-                print(f"CNC Sum: {totalSumCNC}")
 
     #Rounds to whole mm
     totalSumRounded = math.trunc(totalSumCNC)
@@ -278,58 +324,8 @@ def cncMachineTime(totalSumCNC):
 
 
 def sawTime(totalSumSaw):
-    #totalSumSaw = 0.0
-    #meters = 0.0
-    #sawSeconds = 0.0
-    #inSawZone = False
-    #endZone = 'FIN_PHASE'
+    
     warningSaw = f'Not enough information programmed for Saw quote estimation. \nMake sure the Saw processes are given a number in SolidworksCAM in the "Text" field. \nRefer to engineering to fix.\n'
-    sawVCL = 'MEC_VCL'
-    sawVCG = 'MEC_VCG'
-    length = 'Longueur des trajets'
-    passes = 'Type usinage'
-
-
-    with open(selected, 'r') as cf:
-        lines = cf.readlines()
-        for row in lines:
-
-
-            # Determine current part name
-            identifyName = 'Nom piece'
-            if row.find(identifyName) != -1:
-                rowSplit = row.split(':')
-                partName = rowSplit[-1]
-                continue
-            
-            # Determine if in Saw operation
-            if row.find(sawVCL) != -1 or row.find(sawVCG) != -1:
-                inSawZone = True
-                continue
-                
-            elif row.find(endZone) != -1:
-                inSawZone = False
-                continue
-
-            # Sum up number of passes
-            if inSawZone and row.find(passes) != -1:
-
-                values = row.split(':')
-                justNumber = values[-1].split("\n")
-
-                # Check if the value in the string is a number
-                if not justNumber[0].isdigit():
-                    print(f'Cannot find saw value in following row \nPart {partName} \n"{row}"')
-                    return warningSaw
-                else:
-                    toSum = float(justNumber[0])
-                    print(f"Saw: {toSum}")
-                    totalSumSaw += toSum
-                    print(f"Saw sum: {totalSumSaw}")
-                    if totalSumSaw < 1:
-                        print(f"Missing Saw info for part {partName}")
-                        continue
-                        
 
     if totalSumSaw < 1:
         print("Returning saw warning")
@@ -356,56 +352,8 @@ def sawTime(totalSumSaw):
 
 
 def bendTime(totalSumBend):
-    #totalSumBend = 0.0
-    #meters = 0.0
-    #bendSeconds = 0.0
-    #inZone = False
-    #endZone = 'FIN_PHASE'
+
     warning = 'Not enough information programmed for Bend quote estimation. \nMake sure the Bend processes are given a number in SolidworksCAM in the "Text" field. \nRefer to engineering to fix.\n'
-    bendVCL = 'PLI_VCL'
-    bendVCG = 'PLI_VCG'
-    length = 'Longueur des trajets'
-    passes = 'Type'
-
-
-    with open(selected, 'r') as cf:
-        lines = cf.readlines()
-        for row in lines:
-
-            # Determine current part name
-            identifyName = 'Nom piece'
-            if row.find(identifyName) != -1:
-                rowSplit = row.split(':')
-                partName = rowSplit[-1]
-                continue
-            
-            # Determine if in Bend operation
-            if row.find(bendVCL) != -1 or row.find(bendVCG) != -1:
-                inZone = True
-                continue
-                
-            elif row.find(endZone) != -1:
-                inZone = False
-                continue
-
-            # Sum up number of passes
-            if inZone and row.find(passes) != -1:
-                
-                values = row.split(':')
-                justNumber = values[-1].split('\n')
-
-                # Check if the value in the str is a number
-                if not justNumber[0].isdigit():
-                    print("Returning bend warning")
-                    return warning
-                else:
-                    toSum = float(justNumber[0])
-                    print(f"Bends: {toSum}")
-                    totalSumBend += toSum
-                    print(f"Bend sum: {totalSumBend}")
-                    if totalSumBend < 1:
-                        print(f"Missing bend info for part {partName}")
-                        continue
 
     if totalSumBend < 1:
         print("Returning bend warning")
