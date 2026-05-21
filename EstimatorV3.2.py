@@ -88,7 +88,7 @@ def collectInfo(selected):
     saw = valuesList[1]
     bend = valuesList[2]
     partInfo = valuesList[3]
-    print(f"Part Info List: n\{partInfo}")
+    print(f"Part Info List: \n{partInfo}")
     createdOn = upToDate(selected)
     partitionLine = "*" * 40
 
@@ -185,11 +185,11 @@ def lisParser(selected):
     
     endZone = 'FIN_PHASE'
     identifyName = 'Nom piece'
-    identifyEndPart = 'FIN_PIECE
+    identifyEndPart = 'FIN_PIECE'
     endPart = False
     partList = []
     class PartInfo:
-        def __init__(self, name, cncTravel, sawCycles, bendCycles)
+        def __init__(self, name, cncTravel, sawCycles, bendCycles):
             self.name = name
             self.cncTravel = cncTravel
             self.sawCycles = sawCycles
@@ -206,7 +206,7 @@ def lisParser(selected):
                 newPart = PartInfo(partName, partSumCNC, partSumSaw, partSumBend)
                 partList.append(newPart)
                 print(newPart)
-                print(f"{partName} n\CNC: {partSumCNC} n\Saw: {partSumSaw} n\Bend: {partSumBend}"}
+                print(f"{partName} \nCNC: {partSumCNC} \nSaw: {partSumSaw} \nBend: {partSumBend}")
                 endPart = False
                 partSumCNC = 0.0
                 partSumSaw = 0.0
@@ -335,7 +335,7 @@ def sawTime(totalSumSaw):
     sawCycle = 10
 
     # This is the amount of seconds for one unit
-    sawSeconds = totalSum * sawCycle
+    sawSeconds = totalSumSaw * sawCycle
  
     sawTime = fractHours(sawSeconds)
 
@@ -363,7 +363,7 @@ def bendTime(totalSumBend):
     bendCycle = 40
 
     # This is the amount of seconds for one unit
-    bendSeconds = totalSum * bendCycle
+    bendSeconds = totalSumBend * bendCycle
 
     bendTime = fractHours(bendSeconds)
 
