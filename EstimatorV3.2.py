@@ -93,6 +93,8 @@ def collectInfo(selected):
     saw = valuesList[1]
     bend = valuesList[2]
     partInfo = valuesList[3]
+    glueValue = valuesList[4]
+    
     createdOn = upToDate(selected)
 
     for v in partInfo:
@@ -107,7 +109,7 @@ def collectInfo(selected):
             v.bendCycles = f"Missing bend info for {v.name}"
             #print(f"Bend cycle value updated to: {v.bendCycles}")
 
-    infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend} \n\n{partitionLine}\n\n"
+    infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nGluing time: {glueValue}\nDouble check this time is accurate to the glue sheet!\n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend} \n\n{partitionLine}\n\n"
     return infoCombined, partInfo
 
 
@@ -163,6 +165,9 @@ def lisParser(selected):
     meters = 0.0
     length = 'Longueur des trajets'
 
+    # Gluing time for assembly
+    glueLine = 'Temps global de collage'
+
     # CNC variables
     cncSeconds = 0.0
     partSumCNC = 0.0
@@ -205,6 +210,13 @@ def lisParser(selected):
         lines = cf.readlines()
         for row in lines:
             lineCount += 1
+
+            # Get gluing time
+            if row.find(glueLine) != -1:
+                rowSplit = row.split(':')
+                justValue = rowSplit[-1].split('\n')
+                glueValue = justValue[0]
+                continue
 
             # Determine if part ended
             if row.find(identifyEndPart) != -1:
@@ -304,7 +316,7 @@ def lisParser(selected):
                         continue
     
     
-    return [cncMachineTime(totalSumCNC), sawTime(totalSumSaw), bendTime(totalSumBend), partList]
+    return [cncMachineTime(totalSumCNC), sawTime(totalSumSaw), bendTime(totalSumBend), partList, glueValue]
 
 def cncMachineTime(totalSumCNC):
 
