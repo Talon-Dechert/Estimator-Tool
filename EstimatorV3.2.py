@@ -201,12 +201,10 @@ def lisParser(selected):
         for row in lines:
             linecount += 1
             if endPart:
-                print(endPart)
                 partNum +=1
                 newPart = PartInfo(partName, partSumCNC, partSumSaw, partSumBend)
                 partList.append(newPart)
-                print(newPart)
-                print(f"{partName} \nCNC: {partSumCNC} \nSaw: {partSumSaw} \nBend: {partSumBend}")
+                print(f"End part: {partName} \nCNC: {partSumCNC} \nSaw: {partSumSaw} \nBend: {partSumBend}")
                 endPart = False
                 partSumCNC = 0.0
                 partSumSaw = 0.0
@@ -251,10 +249,11 @@ def lisParser(selected):
             if inCNCZone and row.find(length) != -1:
                 values = row.split(':')
                 toolPathLengthValue = values[-1].split(' ')
-                print(f"CNC toolpath length: {toolPathLengthValue[0]}")
+                print(f"Part CNC toolpath length: {toolPathLengthValue[0]}")
                 partSumCNC += float(toolPathLengthValue[0])
-                totalSumCNC += partSumCNC
-                print(f"CNC Total Sum: {totalSumCNC}")
+                print(f"Part sum adding: {partSumCNC} \n")
+                totalSumCNC += float(toolPathLengthValue[0])
+                print(f"CNC Total Sum: {totalSumCNC} \n")
                 continue
             
 
@@ -270,7 +269,6 @@ def lisParser(selected):
                     continue
                 else:
                     partSumSaw = float(justNumber[0])
-                    print(f"{partName} Saw: {partSumSaw}")
                     totalSumSaw += partSumSaw
                     print(f"Saw sum: {totalSumSaw}")
                     if partSumSaw < 1:
