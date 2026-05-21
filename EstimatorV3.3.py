@@ -109,7 +109,7 @@ def collectInfo(selected):
             v.bendCycles = f"Missing bend info for {v.name}"
             #print(f"Bend cycle value updated to: {v.bendCycles}")
 
-    infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nGluing time: {glueValue}\nDouble check this time is accurate to the glue sheet!\n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend} \n\n{partitionLine}\n\n"
+    infoCombined = f"******** The lis file was updated on {createdOn} ******** \n******** Please make sure this is up to date for your quote. ******** \n\nGluing time: {glueValue}\n\nCNC: \n\n{cnc} \n\nSaw: \n\n{saw} \n\nBend: \n\n{bend} \n\n{partitionLine}\n\n"
     return infoCombined, partInfo
 
 
@@ -156,6 +156,13 @@ def fractHours(seconds):
     appHoursTrunc = math.trunc(appHours * 100)/100
     return(appHoursTrunc)
 
+
+# Displays gluing time given in minutes as a fraction of hours for sales data
+def glueHours(glueValue):
+    appHours = glueValue/60
+
+    appHoursTrunc = math.trunc(appHours * 100)/100
+    return appHoursTrunc
 
 
 # Parses the lis file and returns values for CNC, Saw, and Bend
@@ -216,7 +223,7 @@ def lisParser(selected):
             if row.find(glueLine) != -1:
                 rowSplit = row.split(':')
                 justValue = rowSplit[-1].split('\n')
-                glueValue = justValue[0]
+                glueValue = float(justValue[0])
                 continue
 
             # Determine if part ended
@@ -315,7 +322,7 @@ def lisParser(selected):
                         continue
     
     
-    return [cncMachineTime(totalSumCNC), sawTime(totalSumSaw), bendTime(totalSumBend), partList, glueValue]
+    return [cncMachineTime(totalSumCNC), sawTime(totalSumSaw), bendTime(totalSumBend), partList, glueHours(glueValue)]
 
 def cncMachineTime(totalSumCNC):
 
