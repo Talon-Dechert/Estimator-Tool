@@ -1,0 +1,143 @@
+User selected: //Tlp-fs1/data/Job Data/7700/7781 JBDEV Computer Cover/Drw/DT24080003 Computer Case/DT24080003.lis 
+******** The lis file was updated on 2026-05-20 ******** 
+******** Please make sure this is up to date for your quote. ******** 
+
+Gluing time: 10
+Double check this time is accurate to the glue sheet!
+
+CNC: 
+
+Total toolpath travel distance: 45449mm or 45.449m 
+
+Approximate time on CNC Machines: 0.31 Hours per unit. 
+
+Based on expected tool travel time of 25 seconds per meter. 
+ 
+
+Saw: 
+
+Total number of Saw passes: 15.0 
+
+Expected time per pass 10 seconds. 
+
+Total Saw time: 
+0.04 Hours per unit.
+ 
+
+Bend: 
+
+Total number of Bending Cycles: 7.0 
+
+Expected time per cycle 40 seconds. 
+
+Total Bend time: 
+0.07 Hours per unit.
+ 
+
+****************************************
+
+DT24080003_EB 
+ CNC travel: 1467.4959999999996 
+ Saw cycles: Missing saw info for DT24080003_EB 
+ Bend cycles: Missing bend info for DT24080003_EB 
+
+****************************************
+
+DT24080003_BB 
+ CNC travel: 1307.247 
+ Saw cycles: Missing saw info for DT24080003_BB 
+ Bend cycles: Missing bend info for DT24080003_BB 
+
+****************************************
+
+DT24080003_AG 
+ CNC travel: 1548.288 
+ Saw cycles: Missing saw info for DT24080003_AG 
+ Bend cycles: Missing bend info for DT24080003_AG 
+
+****************************************
+
+DT24080003_AD 
+ CNC travel: 2136.5249999999996 
+ Saw cycles: Missing saw info for DT24080003_AD 
+ Bend cycles: Missing bend info for DT24080003_AD 
+
+****************************************
+
+DT24080003_EA 
+ CNC travel: 1192.886 
+ Saw cycles: 2.0 
+ Bend cycles: 2.0 
+
+****************************************
+
+DT24080003_AE 
+ CNC travel: 1015.489 
+ Saw cycles: Missing saw info for DT24080003_AE 
+ Bend cycles: Missing bend info for DT24080003_AE 
+
+****************************************
+
+DT24080003_AB 
+ CNC travel: 3979.509 
+ Saw cycles: 1.0 
+ Bend cycles: Missing bend info for DT24080003_AB 
+
+****************************************
+
+DT24080003_AC 
+ CNC travel: 4889.218 
+ Saw cycles: 1.0 
+ Bend cycles: Missing bend info for DT24080003_AC 
+
+****************************************
+
+DT24080003_BA 
+ CNC travel: 14247.318999999987 
+ Saw cycles: Missing saw info for DT24080003_BA 
+ Bend cycles: Missing bend info for DT24080003_BA 
+
+****************************************
+
+DT24080003_AF 
+ CNC travel: 1021.8500000000001 
+ Saw cycles: Missing saw info for DT24080003_AF 
+ Bend cycles: Missing bend info for DT24080003_AF 
+
+****************************************
+
+DT24080003_AA 
+ CNC travel: 7069.642 
+ Saw cycles: 4.0 
+ Bend cycles: 2.0 
+
+****************************************
+
+DT24080003_BC 
+ CNC travel: 1971.248 
+ Saw cycles: Missing saw info for DT24080003_BC 
+ Bend cycles: Missing bend info for DT24080003_BC 
+
+****************************************
+
+DT24080003_CA 
+ CNC travel: 1634.3470000000002 
+ Saw cycles: Missing saw info for DT24080003_CA 
+ Bend cycles: Missing bend info for DT24080003_CA 
+
+****************************************
+
+DT24080003_DA 
+ CNC travel: 1337.7659999999998 
+ Saw cycles: 1.0 
+ Bend cycles: 1.0 
+
+****************************************
+
+DT24080003_DB 
+ CNC travel: 631.088 
+ Saw cycles: Missing saw info for DT24080003_DB 
+ Bend cycles: Missing bend info for DT24080003_DB 
+
+****************************************
+

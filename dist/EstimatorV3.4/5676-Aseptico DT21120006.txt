@@ -1,0 +1,58 @@
+User selected: //Tlp-fs1/data/Job Data/5600/5676-Aseptico/Dwgs/DT21120006/DT21120006.lis 
+******** The lis file was updated on 2026-06-03 ******** 
+******** Please make sure this is up to date for your quote. ******** 
+
+Gluing time: 0.03
+
+CNC: 
+
+Total toolpath travel distance: 7433mm or 7.433m 
+
+Approximate time on CNC Machines: 0.05 Hours per unit. 
+
+Based on expected tool travel time of 25 seconds per meter. 
+ 
+
+Saw: 
+
+Total number of Saw passes: 28.0 
+
+Expected time per pass 10 seconds. 
+
+Total Saw time: 
+0.07 Hours per unit.
+ 
+
+Bend: 
+
+Total number of Bending Cycles: 4.0 
+
+Expected time per cycle 40 seconds. 
+
+Total Bend time: 
+0.04 Hours per unit.
+ 
+
+****************************************
+
+DT21120006_AB 
+ CNC travel: 559.879 
+ Saw cycles: Missing saw info for DT21120006_AB 
+ Bend cycles: Missing bend info for DT21120006_AB 
+
+****************************************
+
+DT21120006_AA 
+ CNC travel: 2428.8849999999998 
+ Saw cycles: 16.0 
+ Bend cycles: 2.0 
+
+****************************************
+
+DT21120006_BA 
+ CNC travel: 4444.938000000001 
+ Saw cycles: 12.0 
+ Bend cycles: 2.0 
+
+****************************************
+

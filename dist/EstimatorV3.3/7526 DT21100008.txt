@@ -1,0 +1,80 @@
+User selected: //Tlp-fs1/data/Job Data/7500/7526 Bruker NS6 Guard/Drw/DT21100008/DT21100008.lis 
+******** The lis file was updated on 2026-05-21 ******** 
+******** Please make sure this is up to date for your quote. ******** 
+
+Gluing time: 2.4
+Double check this time is accurate to the glue sheet!
+
+CNC: 
+
+Total toolpath travel distance: 9964mm or 9.964m 
+
+Approximate time on CNC Machines: 0.06 Hours per unit. 
+
+Based on expected tool travel time of 25 seconds per meter. 
+ 
+
+Saw: 
+
+Total number of Saw passes: 6.0 
+
+Expected time per pass 10 seconds. 
+
+Total Saw time: 
+0.01 Hours per unit.
+ 
+
+Bend: 
+
+Total number of Bending Cycles: 2.0 
+
+Expected time per cycle 40 seconds. 
+
+Total Bend time: 
+0.02 Hours per unit.
+ 
+
+****************************************
+
+DT21100008_AF 
+ CNC travel: 171.152 
+ Saw cycles: Missing saw info for DT21100008_AF 
+ Bend cycles: Missing bend info for DT21100008_AF 
+
+****************************************
+
+DT21100008_AB 
+ CNC travel: 3417.2620000000006 
+ Saw cycles: Missing saw info for DT21100008_AB 
+ Bend cycles: Missing bend info for DT21100008_AB 
+
+****************************************
+
+DT21100008_AD 
+ CNC travel: 766.518 
+ Saw cycles: Missing saw info for DT21100008_AD 
+ Bend cycles: Missing bend info for DT21100008_AD 
+
+****************************************
+
+DT21100008_AA 
+ CNC travel: 1427.83 
+ Saw cycles: 6.0 
+ Bend cycles: 2.0 
+
+****************************************
+
+DT21100008_AE 
+ CNC travel: 770.718 
+ Saw cycles: Missing saw info for DT21100008_AE 
+ Bend cycles: Missing bend info for DT21100008_AE 
+
+****************************************
+
+DT21100008_AC 
+ CNC travel: 3411.2620000000006 
+ Saw cycles: Missing saw info for DT21100008_AC 
+ Bend cycles: Missing bend info for DT21100008_AC 
+
+****************************************
+

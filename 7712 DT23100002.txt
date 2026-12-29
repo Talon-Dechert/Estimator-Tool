@@ -1,0 +1,161 @@
+User selected: //Tlp-fs1/data/Job Data/7700/7712 Luso Surface Pro 9 Enclosure/Drw/DT23100002/DT23100002.lis 
+
+******** The lis file was updated on 2026-05-20 ******** 
+******** Please make sure this is up to date for your quote. ******** 
+
+Gluing time: 
+
+0.33 hours 
+
+
+CNC: 
+
+Total toolpath travel distance: 54962mm or 54.962m 
+
+Based on expected tool travel time of 25 seconds per meter. 
+
+Approximate time on CNC Machines: 
+0.38 Hours per unit. 
+ 
+
+Saw: 
+
+Total number of Saw passes: 20.0 
+
+Expected time per pass 10 seconds. 
+
+Total Saw time: 
+0.05 Hours per unit.
+ 
+
+Bend: 
+
+Total number of Bending Cycles: 4.0 
+
+Expected time per cycle 40 seconds. 
+
+Total Bend time: 
+0.04 Hours per unit.
+ 
+
+****************************************
+
+DT23100002_AH 
+ CNC travel: 627.808 
+ Saw cycles: 2.0 
+ Bend cycles: Missing bend info for DT23100002_AH 
+
+****************************************
+
+DT23100002_BC 
+ CNC travel: 457.17400000000004 
+ Saw cycles: Missing saw info for DT23100002_BC 
+ Bend cycles: Missing bend info for DT23100002_BC 
+
+****************************************
+
+DT23100002_AE 
+ CNC travel: 3039.439 
+ Saw cycles: Missing saw info for DT23100002_AE 
+ Bend cycles: Missing bend info for DT23100002_AE 
+
+****************************************
+
+DT23100002_AD 
+ CNC travel: 2810.4919999999997 
+ Saw cycles: Missing saw info for DT23100002_AD 
+ Bend cycles: Missing bend info for DT23100002_AD 
+
+****************************************
+
+DT23100002_BB 
+ CNC travel: 3860.1420000000003 
+ Saw cycles: Missing saw info for DT23100002_BB 
+ Bend cycles: Missing bend info for DT23100002_BB 
+
+****************************************
+
+DT23100002_AB 
+ CNC travel: 602.375 
+ Saw cycles: Missing saw info for DT23100002_AB 
+ Bend cycles: Missing bend info for DT23100002_AB 
+
+****************************************
+
+DT23100002_AG 
+ CNC travel: 1406.656 
+ Saw cycles: 2.0 
+ Bend cycles: Missing bend info for DT23100002_AG 
+
+****************************************
+
+DT23100002_AC 
+ CNC travel: 638.275 
+ Saw cycles: Missing saw info for DT23100002_AC 
+ Bend cycles: Missing bend info for DT23100002_AC 
+
+****************************************
+
+DT23100002_AA 
+ CNC travel: 17231.197 
+ Saw cycles: 7.0 
+ Bend cycles: 1.0 
+
+****************************************
+
+DT23100002_AF 
+ CNC travel: 943.091 
+ Saw cycles: 2.0 
+ Bend cycles: Missing bend info for DT23100002_AF 
+
+****************************************
+
+DT23100002_AI 
+ CNC travel: 264.204 
+ Saw cycles: Missing saw info for DT23100002_AI 
+ Bend cycles: Missing bend info for DT23100002_AI 
+
+****************************************
+
+DT23100002_BA 
+ CNC travel: 19541.837000000003 
+ Saw cycles: 4.0 
+ Bend cycles: 2.0 
+
+****************************************
+
+DT23100002_BD 
+ CNC travel: 821.523 
+ Saw cycles: 1.0 
+ Bend cycles: 1.0 
+
+****************************************
+
+DT23100002_BE 
+ CNC travel: 513.04 
+ Saw cycles: Missing saw info for DT23100002_BE 
+ Bend cycles: Missing bend info for DT23100002_BE 
+
+****************************************
+
+DT23100002_BG 
+ CNC travel: 207.20100000000002 
+ Saw cycles: Missing saw info for DT23100002_BG 
+ Bend cycles: Missing bend info for DT23100002_BG 
+
+****************************************
+
+DT23100002_BF 
+ CNC travel: 513.04 
+ Saw cycles: Missing saw info for DT23100002_BF 
+ Bend cycles: Missing bend info for DT23100002_BF 
+
+****************************************
+
+DT23100002_BH 
+ CNC travel: 1484.8559999999998 
+ Saw cycles: 2.0 
+ Bend cycles: Missing bend info for DT23100002_BH 
+
+****************************************
+

@@ -1,0 +1,31 @@
+User selected: J:/Job Data/7800/7813 Vexos Chassis 18 Gate/Dwg/DT25020008/DT25020008.lis 
+******** The lis file was updated on 2026-06-22 ******** 
+******** Please make sure this is up to date for your quote. ******** 
+
+CNC: 
+
+Total toolpath travel distance: 10707mm or 10.707m 
+
+Approximate time on CNC Machines: 0.07 Hours per unit. 
+
+Based on expected tool travel time of 25 seconds per meter. 
+ 
+
+Saw: 
+
+Total number of Saw passes: 8.0 
+
+Expected time per pass 10 seconds. 
+
+Total Saw time: 
+0.02 Hours per unit.
+ 
+
+Bend: 
+
+Total number of Bending Cycles: 4.0 
+
+Expected time per cycle 40 seconds. 
+
+Total Bend time: 
+0.04 Hours per unit.

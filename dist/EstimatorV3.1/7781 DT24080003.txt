@@ -1,0 +1,31 @@
+User selected: //Tlp-fs1/data/Job Data/7700/7781 JBDEV Computer Cover/Drw/DT24080003 Computer Case/DT24080003.lis 
+******** The lis file was updated on 2026-05-20 ******** 
+******** Please make sure this is up to date for your quote. ******** 
+
+CNC: 
+
+Total toolpath travel distance: 45449mm or 45.449m 
+
+Approximate time on CNC Machines: 0.31 Hours per unit. 
+
+Based on expected tool travel time of 25 seconds per meter. 
+ 
+
+Saw: 
+
+Total number of Saw passes: 15.0 
+
+Expected time per pass 10 seconds. 
+
+Total Saw time: 
+0.04 Hours per unit.
+ 
+
+Bend: 
+
+Total number of Bending Cycles: 7.0 
+
+Expected time per cycle 40 seconds. 
+
+Total Bend time: 
+0.07 Hours per unit.

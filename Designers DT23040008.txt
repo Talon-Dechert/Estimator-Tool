@@ -1,0 +1,43 @@
+User selected: J:/Designers/Talon/DT23040008/DT23040008.lis 
+
+******** The lis file was updated on 2026-12-21 ******** 
+******** Please make sure this is up to date for your quote. ******** 
+
+Gluing time: 
+
+0.0 hours 
+
+
+CNC: 
+
+Total toolpath travel distance: 18mm or 0.018m 
+
+Based on expected tool travel time of 25 seconds per meter. 
+
+Approximate time on CNC Machines: 
+0.0 Hours per unit. 
+ 
+
+Saw: 
+
+Not enough information programmed for Saw quote estimation. 
+Make sure the Saw processes are given a number in SolidworksCAM in the "Text" field. 
+Refer to engineering to fix.
+ 
+
+Bend: 
+
+Not enough information programmed for Bend quote estimation. 
+Make sure the Bend processes are given a number in SolidworksCAM in the "Text" field. 
+Refer to engineering to fix.
+ 
+
+****************************************
+
+DT23040008_TT 
+ CNC travel: 18.883 
+ Saw cycles: Missing saw info for DT23040008_TT 
+ Bend cycles: Missing bend info for DT23040008_TT 
+
+****************************************
+

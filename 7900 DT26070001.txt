@@ -1,0 +1,70 @@
+User selected: //Tlp-fs1/data/Job Data/7900/7900 NetBeez Pi case/Draw/DT26070001/DT26070001.lis 
+
+******** The lis file was updated on 2026-12-16 ******** 
+******** Please make sure this is up to date for your quote. ******** 
+
+Gluing time: 
+
+0.03 hours 
+
+
+CNC: 
+
+Total toolpath travel distance: 36589mm or 36.589m 
+
+Based on expected tool travel time of 25 seconds per meter. 
+
+Approximate time on CNC Machines: 
+0.25 Hours per unit. 
+ 
+
+Saw: 
+
+Total number of Saw passes: 8.0 
+
+Expected time per pass 10 seconds. 
+
+Total Saw time: 
+0.02 Hours per unit.
+ 
+
+Bend: 
+
+Total number of Bending Cycles: 4.0 
+
+Expected time per cycle 40 seconds. 
+
+Total Bend time: 
+0.04 Hours per unit.
+ 
+
+****************************************
+
+DT26070001_AC 
+ CNC travel: 149.83300000000003 
+ Saw cycles: Missing saw info for DT26070001_AC 
+ Bend cycles: Missing bend info for DT26070001_AC 
+
+****************************************
+
+DT26070001_AB 
+ CNC travel: 204.789 
+ Saw cycles: Missing saw info for DT26070001_AB 
+ Bend cycles: Missing bend info for DT26070001_AB 
+
+****************************************
+
+DT26070001_AA 
+ CNC travel: 5892.335 
+ Saw cycles: 6.0 
+ Bend cycles: 2.0 
+
+****************************************
+
+DT26070001_BA 
+ CNC travel: 30342.422999999995 
+ Saw cycles: 2.0 
+ Bend cycles: 2.0 
+
+****************************************
+
