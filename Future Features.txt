@@ -7,3 +7,10 @@
 -Track time in supplies, and number of supplies per unit
 
 -Change tool speed to 30 seconds per 1000mm instead of 25 seconds?
+
+
+
+********************* Known Bugs *********************
+
+
+- The output is designed to display time in hours, with two decimal places. Therefore any project that is shorter than a minute may not display correctly.
